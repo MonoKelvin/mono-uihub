@@ -1,6 +1,7 @@
 ---
 import '../styles/theme.css';
 import PrototypeDetail from './PrototypeDetail.astro';
+import { inject } from '@vercel/analytics';
 import path from 'node:path';
 import { loadCatalog } from '../../lib/catalog.mjs';
 import { COLOR_BINS } from '../../lib/colors.mjs';
@@ -185,6 +186,9 @@ const colors = COLOR_BINS.filter((bin) => usedColors.has(bin.key));
   import { gsap } from 'gsap';
   gsap.registerPlugin(ScrollToPlugin);
   initGallery();
+</script>
+<script>
+  inject();
 </script>
 </body>
 </html>
